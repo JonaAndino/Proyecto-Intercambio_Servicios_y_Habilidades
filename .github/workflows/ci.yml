@@ -1,0 +1,35 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  syntax-check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install SemackroBackend dependencies
+        working-directory: SemackroBackend
+        run: npm ci
+
+      - name: Check SemackroBackend syntax
+        working-directory: SemackroBackend
+        run: node --check server.js
+
+      - name: Install SemackroFrontend dependencies
+        working-directory: SemackroFrontend
+        run: npm ci
+
+      - name: Check SemackroFrontend syntax
+        working-directory: SemackroFrontend
+        run: node --check dev-server.js

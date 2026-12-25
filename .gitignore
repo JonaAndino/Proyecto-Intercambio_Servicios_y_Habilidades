@@ -10,6 +10,10 @@ error_login.log
 scratch/
 *.tmp
 *.swp
+*.orig
+*.rej
+*.bak
+*.diff
 
 # Environment variables
 .env
